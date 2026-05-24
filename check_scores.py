@@ -6,7 +6,7 @@ import chromadb
 from llama_index.embeddings.ollama import OllamaEmbedding
 import config
 
-THRESHOLD = 0.85
+THRESHOLD = config.RELEVANCE_THRESHOLD
 
 client = chromadb.PersistentClient(path=config.CHROMA_DB_PATH)
 col = client.get_or_create_collection(config.COLLECTION_NAME)

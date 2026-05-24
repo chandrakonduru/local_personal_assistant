@@ -21,10 +21,6 @@ from llama_index.vector_stores.chroma import ChromaVectorStore
 import config
 from portfolio import value_portfolio, format_valuation_markdown
 
-# Similarity threshold — chunks below this score are considered "not relevant"
-# Score is distance: lower = more similar. 0.0 = perfect match, 2.0 = no match
-RELEVANCE_THRESHOLD = 0.95
-
 # Timeout in seconds — increased for slow CPU inference
 REQUEST_TIMEOUT = 300.0
 
@@ -106,7 +102,7 @@ def search_docs(question: str):
     distances = results["distances"][0]      # list of scores
 
     best_score = min(distances) if distances else 999
-    is_relevant = best_score < RELEVANCE_THRESHOLD
+    is_relevant = best_score < config.RELEVANCE_THRESHOLD
 
     return docs, is_relevant, best_score
 

@@ -48,7 +48,7 @@ else:
         best_score = min(res["distances"][0])
         best_chunk = res["documents"][0][0][:150] if res["documents"][0] else "N/A"
         print(f"\nQuestion : '{q}'")
-        print(f"Best score: {best_score:.4f}  ({'✅ RELEVANT' if best_score < 0.5 else '⚠️ NOT RELEVANT (above threshold)'})")
+        print(f"Best score: {best_score:.4f}  ({'✅ RELEVANT' if best_score < config.RELEVANCE_THRESHOLD else '⚠️ NOT RELEVANT (above threshold)'})")
         print(f"Best chunk: {repr(best_chunk)}")
 
 print("\n" + "=" * 60)
