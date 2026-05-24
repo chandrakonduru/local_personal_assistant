@@ -1,0 +1,41 @@
+# ─────────────────────────────────────────────────────────────
+#  Local Personal Assistant — .gitignore
+# ─────────────────────────────────────────────────────────────
+
+# ⚠️ PERSONAL DATA — NEVER commit (contains CIBIL report, financial CSVs, etc.)
+my_documents/
+*.pdf
+*.csv
+*.xlsx
+*.xls
+*.docx
+
+# Generated vector store (rebuilt by ingest.py)
+chroma_db/
+
+# Environment / secrets (use .env.example as the template instead)
+.env
+
+# Python virtual environment
+venv/
+env/
+.venv/
+
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log
